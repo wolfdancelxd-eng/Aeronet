@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodo de Pago</title>
+    <link rel="stylesheet" href="css/metodo.css">
+</head>
+<body>
+    <header>
+        <nav>
+        <div class="aero">
+          <img class="logo" src="img/logo.png" alt="" />
+          <h2>AeroNet</h2>
+        </div>
+
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="planes.html">Planes</a></li>
+          <li><a href="calculadora.html">Calculadora</a></li>
+          <li><a href="https://chatbot-wnal.onrender.com">Contacto</a></li>
+        </ul>
+         <!-- Botón Hamburguesa -->
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+        <!-- Overlay para cerrar menú -->
+    <div class="overlay" id="overlay"></div>
+    <main>
+        <section>
+            <article class="banner">
+         
+<h1>Formulario de metodo de pago</h1>
+
+                <p>Rellena tu información</p>
+              
+
+                
+                
+            </article>
+            
+                <!--Modal de resultado del metodo de pago-->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <img src="img/check2.png" alt="">
+      <h2>Gracias por tu compra!</h2>
+      <p>tu pedido llegará en un plazo de <b>24 horas</b>  cualquier duda que tengas contactanos!.</p>
+      <button class="btn-abrir" id="cerrarModal" ">Aceptar</button>
+    </div>
+  </div>
+
+<article class="container1">
+    <div id="formulario">
+        <div class="titulo">
+    <h3 id="titulmetodo"></h3>
+    <br>
+    <p>Selecciona tu metodo de pago preferido</p>
+        </div>
+
+          <!-- Tus botones (pueden ser <button>, <div>, <label>, lo que quieras) -->
+        <div class="opciones">
+<button type="button" data-metodo="tarjeta" onclick="cambiarMetodo('tarjeta')">Tarjeta</button>
+<button type="button" data-metodo="yape" onclick="cambiarMetodo('yape')">Yape</button>
+<button type="button" data-metodo="transferencia" onclick="cambiarMetodo('transferencia')">Transferencia</button>
+        </div>
+
+<div id="form-tarjeta">
+    <div class="card">
+        <div class="cuadrado">
+        </div>
+        <div class="digitos">
+            <p>XXXX</p>
+            <p>XXXX</p>
+            <p>XXXX</p>
+            <p>XXXX</p>
+        </div>
+        <div class="minicontainer">
+              <div class="nombre">
+            <h4>TITULAR</h4>
+            <p>TU NOMBRE</p>
+        </div>
+        <div class="vence">
+            <h4>VENCE</h4>
+            <p>MM/AA</p>
+        </div>
+        </div>
+    </div>
+    <div class="form1">
+        <label for="">Número de tarjeta</label>
+        <input type="number" required placeholder="1234 5678 9012 3456">
+        <label for="">Nombre del titular</label>
+        <input type="text" required placeholder="Como aparece en la tarjeta">
+       
+         <div class="mincont">
+            <div class="expiracion">
+                <label for="">Fecha de expiración</label>
+             
+                <input type="text" required placeholder="MM/AA">
+            </div>
+            <div class="cvv">
+                <label for="">CVV</label>
+                <input type="number" required placeholder="123">
+            </div>
+
+         </div>
+
+   <button class="boton1" onclick="abrirModal()" >Procesar pago</button>
+        </div>
+</div>
+<div id="form-yape" style="display:none">
+    <div class="form2">
+        <label for="">Número de celular Yape</label>
+        <input type="number" value="" placeholder="987 654 321" required>
+        <label for="">Nombre completo</label>
+        <input type="text" required placeholder="Tu nombre completo" required>
+        <div class="destinatario">
+            <div class="concepts">
+                <div>
+            <h3>Concepto:</h3>
+            <p>Plan de Internet</p>
+                </div>
+             <div>
+            <h3>Empresa: </h3>
+            <p>AeroNet Perú</p>
+           </div>
+            </div>
+          
+          
+            
+        </div>
+        <button class="boton2" onclick="abrirModal()">Continuar con Yape</button>
+
+    </div>
+</div>
+<div id="form-transferencia" style="display:none">
+   <div class="form3">
+    <label for="">Número de celular de Plin</label>
+    <input type="number" required placeholder="987 550 154">
+    <label for="">Banco</label>
+    <select name="" id="">
+        <option value="">Selecciona tu banco</option>
+        <option value="">BCB</option>
+        <option value="">Interbank</option>
+        <option value="">BBVA</option>
+        <option value="">Scotiabank</option>
+    </select>
+    <button class="boton3" onclick="abrirModal()">Continuar con Plin</button>
+
+   </div>
+</div>
+
+    </div>
+</article>
+
+
+           
+
+            <!--Pre final de la pagina-->
+              <article class="prefinal">
+            <div class="container">
+            <div class="AeroNet">
+            <div class="logo2"> 
+           <img src="img/logo.png" alt="">
+            <h3>AeroNet</h3>      
+            </div>
+             <p>Internet de alta velocidad para tu hogar y negocio</p>
+            </div>
+           
+          
+          <div class="redes">
+            <h3>Redes sociales</h3>
+            <ul>
+              <li> <img src="img/tiktok-outline-svgrepo-com.png" alt="">Tik tok</li>
+              <li> <img src="img/instagram-svgrepo-com.png" alt="">Instagram</li>
+              <li> <img src="img/youtube-svgrepo-com.png" alt="">Youtube</li>
+              <li><img src="img/twitter-outline-svgrepo-com.png" alt="">Twitter</li>
+              <li><img src="img/whatsapp-logo-thin-svgrepo-com.png" alt="">WhatsApp</li>
+            </ul>
+          </div>
+          <div class="contacto">
+            <h3>Contacto</h3>
+            <ul>
+            <li>WhatsApp: +51 973 550 595</li>
+            <li>Email: requenaangel61@gmail.com</li>
+            <li>Chancay, Perú</li>
+            </ul>      
+          </div>
+          </div>
+        </article>
+        </section>
+    </main>
+    <footer>
+   © 2025 AeroNet, Todos los derechos reservados.
+    </footer>
+
+
+    <script src="js/metodo.js"></script>
+</body>
+</html>

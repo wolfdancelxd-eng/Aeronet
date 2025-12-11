@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="css/calculadora.css" />
+  </head>
+  <body>
+    <!--Menu de pagina-->
+    <header>
+      <nav>
+        <div class="aero">
+          <img class="logo" src="img/logo.png" alt="" />
+          <h2>AeroNet</h2>
+        </div>
+
+        <ul class="menu" id="menu" >
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="planes.html">Planes</a></li>
+          <li><a href="calculadora.html">Calculadora</a></li>
+          <li><a href="https://chatbot-wnal.onrender.com">Contacto</a></li>
+        </ul>
+         <!-- Botón Hamburguesa -->
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+      </nav>
+    </header>
+      <!-- Overlay para cerrar menú -->
+    <div class="overlay" id="overlay"></div>
+    <main>
+      <section>
+        <article class="banner">
+          <img src="img/actividad.png" alt="" />
+
+          <h1>
+            Calculadora de Velocidad <br />
+            Recomendada
+          </h1>
+          <br />
+          <p>
+            Descubre cuál es la velocidad ideal para tu hogar según tus
+            necesidades
+          </p>
+        </article>
+        <!--Calculadora de planes-->
+        <article class="calculadora">
+          <div class="formulario1">
+            <div class="contenido1">
+              <label for="">¿Cuántas personas usarán el Internet?</label><br />
+              <br />
+              <input class="cantidad" type="number" placeholder="Ej: 4" />
+              <br />
+              <label for="">¿Qué actividades realizarías?</label>
+              <br />
+              <br />
+              <ul class="checks">
+                <li class="actividad-item" onclick="toggleActividad(this)"> 
+                  <input type="checkbox" name="" id="" />
+                <img src="img/streaming.png" alt=""> 
+                <p>Streaming (Netflix,
+                Youtube) </p>
+              </li>
+               <li class="actividad-item" onclick="toggleActividad(this)">
+                <input type="checkbox" name="" id="" />
+                <img src="img/gamer.png" alt=""> 
+                <p>Gaming online </p>
+               </li>
+               <li class="actividad-item" onclick="toggleActividad(this)">
+                <input type="checkbox" name="" id="" />
+                <img src="img/tv.png" alt=""> 
+                <p>Videollamadas (Zoom,
+                Meet) </p>
+               </li>  
+               <li class="actividad-item" onclick="toggleActividad(this)">
+                <input type="checkbox" name="" id="" />
+                <img src="img/clases.png" alt="">
+                <p> Clases virtuales </p>
+               </li>
+                
+              </ul>
+              <div class="boton">
+                <button>
+                  <img src="img/rayo2.png" alt="" >Calcular mi Velocidad
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </article>
+        <!-- Resultado de la velocidad -->
+      <div class="resultado" id="resultado-box">
+        <img src="img/internet.png" alt="">
+        <h2>Plan Recomendado</h2>
+        <h2>Resultado de tu velocidad recomendada</h2>
+        <p id="resultado-text"></p>
+        <div id="recom">
+        </div>
+
+        <input type="button" value="Contratar ahora">
+      </div>
+
+        <!--Velocidad Recomendada-->
+        <div class="titulo">
+          <h1>Velocidades recomendadas por actividad</h1>
+          <br>
+          <p>Guía rápida para entender tus necesidades</p>
+
+        </div>
+        <article class="velocidad">
+          <div class="cuadros">
+            <img src="img/streaming.png" alt="">
+            <h3>Streaming HD</h3>
+            <br>
+            <h2>25 Mbps</h2>
+            <br>
+            <p>Por dispositivo</p>
+          </div>
+          <div class="cuadros">
+            <img src="img/gamer.png" alt="">
+            <br>
+            <h3>Gaming online</h3>
+            <br>
+            <h2>50 Mbps</h2>
+            <br>
+            <p>Por jugador</p>
+
+          </div>
+          <div class="cuadros">
+            <img src="img/tv.png" alt="">
+            <br>
+            <h3>Videollamadas</h3>
+            <br>
+            <h2>15 Mbps</h2>
+            <br>
+            <p>Por llamada</p>
+          </div>
+          <div class="cuadros">
+            <img src="img/clases.png" alt="">
+            <br>
+            <h3>Clases Virtuales</h3>
+            <br>
+            <h2>20 Mbps</h2>
+            <br>
+            <p>Por estudiante</p>
+          </div>
+        </article>
+        <article class="segbanner">
+          <h1>¿Ya sabes que plan elegiras?</h1>
+          <br>
+            
+            <p>Consulta todos nuestros planes y encuentra  </p>
+            <br>
+            <a href="planes.html"><input type="button" value="Ver Todos los planes"></a>
+        </article>
+        <article class="prefinal">
+          <div class="container">
+            <div class="AeroNet">
+              <div class="logo2">
+                <img src="img/logo.png" alt="" />
+                <h3>AeroNet</h3>
+              </div>
+
+              <p>Internet de alta velocidad para tu hogar y negocio</p>
+            </div>
+<div class="contac-redes">
+ <div class="redes">
+              <h3>Redes sociales</h3>
+              <ul>
+                <li>
+                  <img src="img/tiktok-outline-svgrepo-com.png" alt="" />Tik tok
+                </li>
+                <li>
+                  <img src="img/instagram-svgrepo-com.png" alt="" />Instagram
+                </li>
+                <li><img src="img/youtube-svgrepo-com.png" alt="" />Youtube</li>
+                <li>
+                  <img
+                    src="img/twitter-outline-svgrepo-com.png"
+                    alt=""
+                  />Twitter
+                </li>
+                <li>
+                  <img
+                    src="img/whatsapp-logo-thin-svgrepo-com.png"
+                    alt=""
+                  />WhatsApp
+                </li>
+              </ul>
+            </div>
+            <div class="contacto">
+              <h3>Contacto</h3>
+              <ul>
+                <li>WhatsApp: +51 973 550 595</li>
+                <li>Email: requenaangel61@gmail.com</li>
+                <li>Chancay, Perú</li>
+              </ul>
+            </div>
+</div>
+           
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer>© 2025 AeroNet, Todos los derechos reservados.</footer>
+             <!-- Modal Formulario de Contratación -->
+<div id="modal-form" class="modal-container">
+    
+        
+
+         <div class="formulario">
+          <span id="cerrarModal" class="cerrar">&times;</span>
+        <div class="form-titulo">
+         <h2>Solicitud de Instalación</h2>
+        <p>Rellena todos los campos</p>
+        </div>
+      
+        <div class="columnas">
+          <div class="colum1">
+  <!-- CAMPO 1 -->
+        <div class="campo">
+            <input class="btn" type="text" required placeholder=" ">
+            <div class="label">Nombre</div>
+        </div>
+
+        <!-- CAMPO 2 -->
+        <div class="campo">
+            <input class="btn" type="text" required placeholder=" ">
+            <div class="label">Apellidos</div>
+        </div>
+
+        <!-- CAMPO 3 -->
+        <div class="campo">
+            <input class="btn" type="number" required placeholder=" ">
+            <div class="label"> DNI</div>
+        </div>
+        <!--CAMPO 4-->
+        <div class="campo">
+            <input class="btn" type="number" required placeholder=" ">
+            <div class="label">Celular</div>
+        </div>
+
+</div>
+<div class="colum2">
+  <!--CAMPO 5-->
+         <div class="campo">
+            <input class="btn" type="email" required placeholder="">
+            <div class="label">Correo electronico</div>
+        </div>
+        <!--CAMPO 6-->
+        <div class="campo">
+            <input class="btn" type="email" required placeholder=" ">
+            <div class="label">Direccion de instalación</div>
+        </div>
+        <!--CAMPO 7-->
+        <div class="campo">
+            <input class="btn" type="email" required placeholder=" ">
+            <div class="label">Distrito</div>
+        </div>
+        <div class="campo">
+            <input class="btn" type="date" required placeholder=" ">
+            <div class="label">Fecha preferida de Instalacion</div>
+        </div>
+</div>
+        </div>  
+        </form>
+    
+      <button type="submit" class="btn-enviar" >Enviar</button>
+    </div>
+    <script src="js/calculadora.js"></script>
+  </body>
+</html>

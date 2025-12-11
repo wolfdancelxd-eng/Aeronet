@@ -1,0 +1,781 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+}
+body{
+     font-family: "Montserrat", sans-serif;
+     background-color: black;
+     color: white;
+
+}
+/*Menu de pagina */
+nav {
+     justify-content: space-between;   
+     background-color: rgb(0, 0, 0);
+     color: white;
+     display: flex;
+     align-items: center;
+     border-bottom: 2px solid white;
+     position: fixed;
+     z-index: 9999;
+     width: 100%;
+}
+.logo{
+     width: 100px;
+     height: 50px;
+}
+nav div{
+     display: flex;
+     align-items: center;
+}
+nav div h2{
+     margin-top: 15px;
+}
+ nav ul{
+     margin-right: 20px;
+     display: flex;
+     list-style: none; 
+}
+ nav li a{ 
+     padding: 30px;
+     cursor: pointer;
+     transition: 0.3s;
+     text-decoration: none;
+     color: white;
+}
+nav li a:hover {
+     color: black;
+     background-color: rgb(247, 247, 247);
+}
+
+/*BOTON DE MENU*/
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  width: 28px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+/* Animación hamburguesa a X */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+/* Responsive - MENÚ DESPLEGABLE HACIA ABAJO */
+@media (max-width: 768px) {
+     .aero{
+          margin: 10px;
+     }
+  .menu-toggle {
+    display: flex;
+  }
+  
+
+  .menu {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #1a1a1a;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .menu.active {
+    max-height: 500px;
+    padding: 20px;
+  }
+
+  .menu li {
+    width: 100%;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .menu.active li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .menu.active li:nth-child(1) {
+    transition-delay: 0.1s;
+  }
+  .menu.active li:nth-child(2) {
+    transition-delay: 0.15s;
+  }
+  .menu.active li:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .menu.active li:nth-child(4) {
+    transition-delay: 0.25s;
+  }
+  .menu.active li:nth-child(5) {
+    transition-delay: 0.3s;
+  }
+
+  .menu li a {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .menu li a:hover {
+    background: rgba(0, 191, 255, 0.15);
+  }
+
+  .menu li a.active {
+    background: linear-gradient(135deg, #00bfff, #0080ff);
+    color: white;
+  }
+  /* Overlay oscuro */
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+}
+
+
+/*Baneer de pagina*/
+.banner{
+    text-align: center;
+    padding: 100px;
+    color: white;
+    background: linear-gradient(140deg,black,rgb(55, 52, 52));
+}
+.banner img{
+    width: 100px;
+}
+.banner h1{
+    font-size: 45px;
+    font-weight: 600;
+}
+/*Calculadora de Mbps*/
+.calculadora{
+    display: flex;
+    justify-content: center;
+  
+}
+
+.formulario1{
+    display: flex;
+    padding: 10px;  
+    margin: 50px;
+    background: linear-gradient(150deg, black, rgb(74, 72, 72));
+    border: 2px solid rgb(90, 86, 86);
+    border-radius: 7px;
+
+}
+.formulario label{
+    font-weight: 600;
+    font-size: 17px;
+}
+.contenido1{
+    margin: 30px;
+}
+.cantidad{
+    margin-bottom: 20px;
+    padding: 15px;
+    width: 310px;
+    border: 2px solid rgb(85, 81, 81);
+    outline: none;
+    font-size: 15px;
+    border-radius: 5px;
+    background-color: rgb(49, 44, 44);
+    transition: 0.3s;
+
+    
+}
+.cantidad:hover{
+   box-shadow: 2px 1px 2px rgb(100, 97, 97);
+
+}
+.checks{
+     display: flex;
+     flex-direction: column;
+}
+.actividad-item{
+     display: flex;
+     align-items: center;
+     padding: 15px;
+     border: 2px solid rgb(119, 116, 116);
+     border-radius: 10px;
+     background-color: rgb(53, 51, 51);
+     margin-bottom: 25px;
+     transition: 0.3s;
+}
+.actividad-item:hover{
+     border: 2px solid #4b96dd;
+}
+.actividad-item.active p{
+     color: #4b96dd;
+     
+}
+.actividad-item.active{
+      border: 2px solid #4b96dd;
+}
+.checks img{
+     width: 20px;
+
+}
+.calculadora input[type="number"]{
+     color: white;
+     width: 350px;
+}
+.calculadora input[type="checkbox"] {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #444;
+  border-radius: 6px;
+  background: #1a1a1a;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+
+input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #00bfff, #0080ff);
+  border-color: #00bfff;
+}
+
+input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+input[type="checkbox"]:hover {
+  border-color: #00bfff;
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+}
+.boton{
+    display: flex;
+    justify-content: center;
+    
+}
+.calculadora button img{
+    width: 20px;
+}
+.calculadora button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    width: 350px;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.calculadora button:hover{
+    transform: scale(1.05);
+   
+
+}
+ /* Caja del resultado */
+.resultado {
+  width: 80%;
+  height: 0px;
+  max-width: 500px;
+  margin: 30px auto;
+  background: rgb(63, 63, 63);
+  border-radius: 20px;
+  border: 2px solid #00bfff;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 191, 255, 0.4);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.5s ease;
+}
+.resultado input{
+     padding: 15px;
+     width: 200px;
+     border-radius: 5px;
+     background-color: #099597;
+     font-size: 15px;
+     color: white;
+     cursor: pointer;
+     border: none;
+     margin-top: 10px;
+     transition: 0.3s;
+}
+.resultado input:hover{
+     background-color: #117b98;
+     box-shadow: 0px 20px 60px rgb(6, 134, 176);
+     transform: translateY(-10px);
+
+}
+#recom{
+     padding: 20px;
+     border: 2px solid rgb(17, 126, 189);
+     border-radius: 10px;
+     margin: 10px;
+     font-size: 18px;
+     background-color: rgb(18, 67, 100);
+     color: white;
+}
+/* Cuando haya resultado */
+.resultado.mostrar {
+  opacity: 1;
+  height: auto;
+  transform: translateY(0);
+}
+
+.resultado h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: bold;
+  color:  #4b96dd;
+}
+
+#resultado-text {
+  font-size: 15px;
+}
+.resultado img{
+     width: 70px;
+    
+}
+
+/*Velocidades recomendadas*/
+.titulo{
+     margin: 50px;
+     text-align: center;
+}
+.titulo h1{
+     font-weight: 600;
+}
+.velocidad{
+     display: grid;
+     grid-template-columns: repeat(4, 1fr);
+     place-items: center;
+     gap: 20px;
+  
+}
+.cuadros{
+     width: 250px;
+     text-align: center;
+     padding: 10px;  
+     background-color: rgb(42, 41, 41);
+     border-radius: 10px ;
+     border: 2px solid rgb(0, 195, 255);
+     transition: 0.3s;
+     
+}
+.cuadros:hover{
+     transform: scale(1.05);
+     box-shadow: 0px 10px 30px  rgb(0, 195, 255);
+    
+}
+.cuadros h3{
+     color: #4b96dd;
+}
+.cuadros img{
+     width: 60px;
+     margin-bottom: 10px;
+}
+.cuadros h2{
+     font-weight: 600;
+}
+/*Segundo banner*/
+.segbanner{
+    text-align: center;
+     margin-top: 50px;
+     color: white;
+     padding: 100px;
+     background: linear-gradient(140deg,black,rgb(55, 52, 52));
+}
+.segbanner input{
+     padding: 15px;
+     background-color: black;
+     color: white;
+     border: 2px solid white;
+     border-radius: 7px;
+     transition: 0.3s;
+     font-size: 16px;
+     cursor: pointer;
+}
+.segbanner input:hover{
+    background-color: white;
+    color: black;
+    transform: translateY(-7px);
+    
+}
+/*Redes sociales*/
+.prefinal{    
+     display: flex;
+     margin-top: 50px;
+     background-color: black;
+     color: white;
+     
+}
+.container{
+     width: 90%;
+     display: flex;  
+     gap: 80px;  
+     justify-content: center;
+     margin-left: 75px;
+     border-bottom: 2px solid rgb(200, 192, 192);    
+     
+}
+.logo2{
+     display: flex;
+     align-items: center;
+     
+}
+.logo2 img{
+     width: 150px;
+     height: 70px;
+}
+.logo2 h3{
+     margin-top: 20px;
+}
+.AeroNet p{
+     margin-top: 20px;
+}
+.AeroNet{
+     display: flex;
+     flex-direction: column;
+     margin: 10px 10px 50px 50px;
+     padding: 20px;
+     margin-right: 10px;
+     
+}
+.redes, .contacto{
+     display: flex;
+     flex-direction: column;
+     padding: 15px;
+     margin-bottom: 50px;
+}
+.redes, ul li {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     cursor: pointer;
+     list-style: none;
+     margin-top: 10px;
+}
+.contac-redes{
+     display: flex;
+     gap: 20px;
+}
+.contacto{
+     margin-top: 10px;
+}
+/*Pie de la pagina*/
+
+footer{
+     background-color: black;
+     padding: 15px;
+     color: white;
+     text-align: center;
+}
+.redes img{
+     width: 20px;
+}
+.redes h3{
+     margin-left: 20px;
+}
+
+
+/* Animación scroll reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease-out;
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0px);
+}
+/* Fondo oscuro */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Botón X */
+.cerrar {
+  font-size: 25px;
+  float: right;
+  cursor: pointer;
+}
+
+/* Botón */
+.btn-enviar {
+  width: 100%;
+  padding: 15px;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+.btn-enviar:hover{
+     transform: translateY(-7px);
+}
+/* Fondo oscuro */
+.modal-container {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Botón X */
+.cerrar {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 50px;
+  cursor: pointer;
+}
+
+/*Formulario*/
+.contenido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.formulario {
+  position: relative;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  width: 700px;
+  background-color: rgb(60, 61, 65);
+  border-radius: 10px;
+  color: rgb(255, 255, 255);
+  gap: 35px;
+  animation: fade 0.3s ease;
+}
+.form-titulo {
+  text-align: center;
+}
+
+@keyframes fade {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.formulario h2 {
+  text-align: center;
+}
+.columnas {
+  display: flex;
+  gap: 40px;
+}
+.colum1,
+.colum2 {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo {
+  position: relative;
+  width: 300px;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 2px solid rgb(132, 125, 125);
+  border-radius: 7px;
+  outline: none;
+  color:  rgb(26, 208, 93);
+  font-size: 1rem;
+}
+
+.formulario .label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgb(60, 61, 65);
+  padding: 0 8px;
+  color: rgb(255, 253, 253);
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.btn:focus,
+.btn:not(:placeholder-shown) {
+  border-color: rgb(26, 208, 93);
+}
+
+.btn:focus + .label,
+.btn:not(:placeholder-shown) + .label {
+  top: 0;
+  font-size: 0.8em;
+  color:  rgb(26, 208, 93);
+}
+.enviar {
+  padding: 10px;
+  background-color: black;
+  border: none;
+  color: white;
+  border-radius: 7px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.enviar:hover {
+  transform: scale(1.05);
+}
+/*───────────────────────────────
+      RESPONSIVE 1024px
+────────────────────────────────*/
+@media (max-width: 1024px){
+     .velocidad{
+          grid-template-columns: repeat(2, 1fr);
+     }
+     .formulario{
+          flex-direction: column;
+          margin: 20px;
+     }
+}
+
+/*───────────────────────────────
+      RESPONSIVE 768px
+────────────────────────────────*/
+@media (max-width: 768px){
+    
+     .banner{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+     }
+     .banner h1{
+          font-size: 25px;
+          width: 400px;
+          
+     }
+     .velocidad{
+          grid-template-columns: 1fr;
+     }
+     
+     .prefinal{
+          align-items: center;
+         
+     }
+     .AeroNet{
+          display: none;
+     }
+     .container{
+          display: flex;
+        
+          font-size: 15px;
+          text-align: left;
+          margin: auto;
+     }
+     .segbanner{
+          font-size: 15px;
+     }
+     .aero h2{
+          font-size: 18px;
+     }
+      .columnas{
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;              /* ¡¡ESTA ES LA CLAVE!! */
+    overflow-x: hidden;
+  }
+   .formulario{
+    width: 400px;
+    height: 400px;
+   
+  }
+
+     footer{
+          font-size: 15px;
+     }
+     }
+
+
+/*───────────────────────────────
+      RESPONSIVE 480px
+────────────────────────────────*/
+@media (max-width: 480px){
+     .banner{
+          padding: 70px 20px;
+     }
+     button{
+          width: 100%;
+     }
+     .logo{
+          width: 70px;
+     }
+     .logo2 img{
+          width: 110px;
+     }
+}

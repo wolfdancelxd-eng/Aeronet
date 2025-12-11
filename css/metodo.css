@@ -1,0 +1,572 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+}
+body{
+     font-family: "Montserrat", sans-serif;
+     background-color: rgb(15, 15, 15);
+
+}
+/*Menu de la pagina*/
+nav {
+     justify-content: space-between;   
+     background-color: rgb(0, 0, 0);
+     color: white;
+     display: flex;
+     align-items: center;
+     width: 100%;
+     position: fixed;
+     z-index: 9999;
+     border-bottom: 2px solid white;
+}
+.logo{
+     width: 100px;
+     height: 50px;
+}
+nav div{
+     display: flex;
+     align-items: center;
+}
+nav div h2{
+     margin-top: 15px;
+}
+ nav ul{
+     margin-right: 20px;
+     display: flex;
+     list-style: none; 
+}
+ nav li a{ 
+     padding: 30px;
+     cursor: pointer;
+     transition: 0.3s;
+     text-decoration: none;
+     color: white;
+}
+nav li a:hover {
+     color: black;
+     background-color: rgb(247, 247, 247);
+}
+/*BOTON DE MENU*/
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  width: 28px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+/* Animación hamburguesa a X */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+/* Responsive - MENÚ DESPLEGABLE HACIA ABAJO */
+@media (max-width: 768px) {
+     .aero{
+          margin: 10px;
+     }
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .menu {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #1a1a1a;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .menu.active {
+    max-height: 500px;
+    padding: 20px;
+  }
+
+  .menu li {
+    width: 100%;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .menu.active li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .menu.active li:nth-child(1) {
+    transition-delay: 0.1s;
+  }
+  .menu.active li:nth-child(2) {
+    transition-delay: 0.15s;
+  }
+  .menu.active li:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .menu.active li:nth-child(4) {
+    transition-delay: 0.25s;
+  }
+  .menu.active li:nth-child(5) {
+    transition-delay: 0.3s;
+  }
+
+  .menu li a {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .menu li a:hover {
+    background: rgba(0, 191, 255, 0.15);
+  }
+
+  .menu li a.active {
+    background: linear-gradient(135deg, #00bfff, #0080ff);
+    color: white;
+  }
+  /* Overlay oscuro */
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+}
+
+/*Banner de la pagina*/
+.banner{
+    text-align: center;
+    padding: 120px;
+    background: linear-gradient(140deg,black,rgb(55, 52, 52));
+    color: white;    
+}
+.banner h1{
+    font-weight: 600;
+    font-size: 40px;
+}
+.banner p{
+    font-size: 20px;
+}
+
+/*Formulario principa{*/
+.container1{
+     display: flex;
+     justify-content: center;
+}
+#formulario{
+     display: flex;
+     flex-direction: column;
+     padding: 30px;
+     background: linear-gradient(135deg, #1a1a1a, #333);
+     color: white;
+     width: 400px;
+     border-radius: 7px;   
+     border: 2px solid;
+     margin-top: 50px;
+}
+.titulo{
+     text-align: center;
+     margin-bottom: 20px;
+}
+.titulo h3{
+     font-size: 25px;
+}
+.opciones{
+     display: flex;
+     gap: 20px;
+     justify-content: center;
+}
+
+ [data-metodo]{
+  padding: 15px;
+  border-radius: 7px;
+  font-size: 15px;
+  border: none;
+  background-color: rgb(20, 76, 208);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+[data-metodo="tarjeta"].active{
+     background: linear-gradient(150deg, greenyellow, green);
+     
+     color: rgb(255, 255, 255);
+     
+}
+[data-metodo="yape"].active{
+     background: linear-gradient(150deg, rgb(74, 2, 75),rgb(165, 2, 177));
+     color: rgb(255, 255, 255);
+   
+}
+[data-metodo="transferencia"].active{
+     background-color: rgb(252, 252, 252);
+     color: rgb(20, 72, 184);
+     
+}
+
+ [data-metodo]:hover{
+     transform: translateY(-6px);
+}
+
+#form-tarjeta, #form-yape,  #form-transferencia {
+     animation: entrar 0.45s ease-out forwards;
+    }
+
+    @keyframes entrar {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+/*Dibuto de tarjeta*/
+.card{
+     margin-top: 20px;
+     display: flex;
+     flex-direction: column;
+     padding: 10px;
+     border-radius: 10px;
+     background: linear-gradient(120deg, black, rgb(98, 94, 94));
+     color: white;
+}
+.cuadrado{
+     padding: 20px;
+     width: 50px;
+     border-radius: 10px;
+     background: linear-gradient(12deg,white,rgb(105, 102, 102));
+}
+.digitos{
+     display: flex;
+     gap: 30px;
+     margin: 10px 10px 10px 0px ;
+}
+.minicontainer{
+     display: flex;
+     margin-top: 20px;
+     justify-content: space-between;
+}
+.nombre, .vence{
+     font-size: 12px;
+}
+/*Formulario tarjeta*/
+.form1{
+     margin-top: 15px;
+     display: flex;
+     flex-direction: column;
+     gap: 10px;
+}
+.form1 input{
+     padding: 9px;
+     border: none;
+     border-radius: 5px;
+}
+.mincont{
+     display: flex;
+     gap: 45px;
+}
+.expiracion{
+     display: flex;
+     flex-direction: column;
+     gap: 10px;
+}
+.cvv{
+     display: flex;
+     flex-direction: column;
+     gap: 10px;
+}
+.cvv input{
+     width: 100px;
+}
+.boton1{
+     background-color: rgb(18, 167, 21);
+     color: white;
+     border: none !important;
+     padding: 15px !important;
+     cursor: pointer;
+     transition: 0.3s;
+}
+.boton1:hover{
+     transform: translateY(-6px);
+}
+/*Formulario de yape*/
+.form2{
+     display: flex;
+     padding: 10px;
+     margin-top: 20px;
+     flex-direction: column;
+}
+.form2 input[type="text"], .form2 input[type="number"]{
+     padding: 10px;
+     margin-top: 10px;
+     margin-bottom: 10px;
+     border: none;
+     border-radius: 7px;  
+
+}
+.form2 button{
+     padding: 15px;
+     background-color: black;
+     color: white;
+     border-radius: 5px;
+     border: none;
+     transition: 0.3s;
+     cursor: pointer;
+}
+button:hover{
+     transform: translateY(-4px);
+}
+.concepts{
+     display: flex;
+     justify-content: space-between;
+}
+/*Formulario de transferencia*/
+.form3{
+     margin-top: 30px;
+     display: flex;
+     flex-direction: column;
+}
+ .form3 input[type="number"]{
+     padding: 10px;
+     margin-top: 10px;
+     margin-bottom: 10px;
+
+     border: none;
+     border-radius: 7px;  
+}
+.destinatario{
+     padding: 20px;
+     border-radius: 10px;
+     font-size: 13px;
+
+     border-left: 3px solid rgb(65, 6, 70);
+     background-color: rgba(211, 187, 224, 0.359);
+     margin-bottom: 10px;
+}
+select{
+     padding: 10px;
+     border: none;;
+     border-radius: 7px ;
+     margin-top: 10px;
+}
+.form3 button{
+   padding: 15px;
+   border: none;
+   margin-top: 20px;
+   background-color: black;
+   color: white;
+   transition: 0.3s;
+   cursor: pointer;
+   border-radius: 7px;
+}
+
+/*Pre final de la pagina*/
+.prefinal{    
+     display: flex;
+     margin-top: 50px;
+     background-color: black;
+     color: white;
+     
+}
+.banner2 input{
+     padding: 10px;
+     background-color: white;
+     color: black;
+     border: none;
+     border-radius: 5px;
+     transition: 0.3s;
+     cursor: pointer;
+     }
+.banner2 input:hover{
+     background-color: black;
+     border: 2px solid white;
+     color: white;
+     
+
+}
+.container{
+     width: 90%;
+     display: flex;
+     justify-content: center;
+     gap: 80px;  
+     margin-left: 75px;
+     border-bottom: 2px solid rgb(200, 192, 192);    
+     
+}
+.logo2{
+     display: flex;
+     align-items: center;
+     
+}
+.logo2 img{
+     width: 150px;
+     height: 70px;
+}
+.logo2 h3{
+     margin-top: 20px;
+}
+.AeroNet p{
+     margin-top: 20px;
+}
+.AeroNet{
+     display: flex;
+     flex-direction: column;
+     margin: 10px 10px 50px 50px;
+     padding: 20px;
+     margin-right: 10px;
+     
+}
+.redes, .contacto{
+     display: flex;
+     flex-direction: column;
+     padding: 15px;
+     margin-bottom: 50px;
+}
+.redes, ul li {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     cursor: pointer;
+     list-style: none;
+     margin-top: 10px;
+}
+.contacto{
+     margin-top: 10px;
+}
+/*Modal de gracias por la compra*/
+/* Fondo oscuro cuando el modal está abierto */
+    .modal-overlay {
+      display: none;                    
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    /* El modal en sí */
+    .modal {
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+      background: rgb(54, 52, 52);
+      padding: 30px;
+      border-radius: 12px;
+      color: white;
+      text-align: center;
+      width: 500px;
+      gap: 20px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: aparecer 0.3s ease-out;
+    }
+    .modal img{
+     width: 50px;
+     margin: auto;
+    }
+
+
+    /* Animación de entrada */
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Botón que abre el modal */
+    .btn-abrir {
+      padding: 12px 24px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-abrir:hover {
+      background: #0056b3;
+    }
+/*Pie de la pagina*/
+
+footer{
+     background-color: black;
+     padding: 15px;
+     color: white;
+     text-align: center;
+}
+.redes img{
+     width: 20px;
+}
+.redes h3{
+     margin-left: 20px;
+}
+@media (max-width: 768px){
+    
+     .banner h1{
+          font-size: 30px;
+          width: 300px;
+          margin-bottom: 20px;
+     }
+     .banner{
+          display: flex;
+          align-items: center;
+          flex-direction: column
+     }
+     .AeroNet{
+          display: none;
+     }
+     .container{
+          margin: auto;
+          font-size: 14px;
+     }
+     .aero{
+          font-size: 12px;
+     }
+     footer{
+          font-size: 14px;
+     }
+}

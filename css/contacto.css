@@ -1,0 +1,448 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+}
+body{
+     font-family: "Montserrat", sans-serif;
+     background-color: black;
+     color: white;
+
+}
+/*Menu de la pagina*/
+nav {
+     justify-content: space-between;   
+     background-color: rgb(0, 0, 0);
+     color: white;
+     width: 100%;
+     position: fixed;
+     z-index: 9999;
+     display: flex;
+     align-items: center;
+     border-bottom: 2px solid white;
+}
+.logo{
+     width: 100px;
+     height: 50px;
+}
+nav div{
+     display: flex;
+     align-items: center;
+}
+nav div h2{
+     margin-top: 15px;
+}
+ nav ul{
+     margin-right: 20px;
+     display: flex;
+     list-style: none; 
+}
+ nav li a{ 
+     padding: 30px;
+     cursor: pointer;
+     transition: 0.3s;
+     text-decoration: none;
+     color: white;
+}
+nav li a:hover {
+     color: black;
+     background-color: rgb(247, 247, 247);
+}
+
+/*BOTON DE MENU*/
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  width: 28px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+/* Animación hamburguesa a X */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+/* Responsive - MENÚ DESPLEGABLE HACIA ABAJO */
+@media (max-width: 768px) {
+     .aero{
+          margin: 10px;
+     }
+  .menu-toggle {
+    display: flex;
+  }
+
+  .menu {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #1a1a1a;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .menu.active {
+    max-height: 500px;
+    padding: 20px;
+  }
+
+  .menu li {
+    width: 100%;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .menu.active li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .menu.active li:nth-child(1) {
+    transition-delay: 0.1s;
+  }
+  .menu.active li:nth-child(2) {
+    transition-delay: 0.15s;
+  }
+  .menu.active li:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .menu.active li:nth-child(4) {
+    transition-delay: 0.25s;
+  }
+  .menu.active li:nth-child(5) {
+    transition-delay: 0.3s;
+  }
+
+  .menu li a {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .menu li a:hover {
+    background: rgba(0, 191, 255, 0.15);
+  }
+
+  .menu li a.active {
+    background: linear-gradient(135deg, #00bfff, #0080ff);
+    color: white;
+  }
+  /* Overlay oscuro */
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+}
+/*Banner de la pagina*/
+.banner{
+   text-align: center;
+    padding: 150px;
+    background: linear-gradient(140deg,black,rgb(55, 52, 52));
+    color: white;    
+}
+.banner h2{
+    font-weight: 600;
+    font-size: 40px;
+}
+.banner p{
+     font-size: 20px;
+
+}
+/*Formulario de contacto*/
+.container1{
+    display: flex;
+    justify-content: space-around;
+}
+
+.form{
+    padding: 40px;
+    margin-top: 50px;
+    border-radius: 10px;
+    display: flex;
+    background-color: rgb(32, 31, 31);
+    gap: 10px;
+    box-shadow: 0px 2px 3px black;
+
+    flex-direction: column;
+}
+.form h2{
+     color: rgb(13, 107, 189);
+     font-size: 35px;
+     font-weight: bold;
+}
+.form input{
+    padding: 10px;
+    outline: none;
+    width: 500px;
+    border: 2px solid rgb(80, 77, 77);
+    background-color: rgb(57, 55, 55);
+    border-radius: 7px;
+    color: white;
+    transition: 0.3s;
+}
+.form input:hover{
+    border-color: rgb(162, 156, 156);
+   
+}
+button{
+    background-color: rgb(18, 85, 240);
+    color: white;
+    padding: 20px;
+    font-size: 17px;
+    border: none;
+    border-radius: 7px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+button:hover{
+    transform: translateY(-6px);
+}
+
+textarea{
+    font-size: 15px;
+    outline: none;
+     border: 2px solid rgb(80, 77, 77);
+    border-radius: 7px;
+    color: white;
+    background-color: rgb(57, 55, 55);
+    transition: 0.3s;
+    padding-top: 20px;   
+    padding-left: 20px;
+}
+textarea::placeholder{
+    font-family: "Montserrat", sans-serif;
+}
+
+/*Informacion de contacto */
+
+.inform {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 20px;
+}
+.inform h2{
+     font-weight: 600;
+     margin-bottom: 10px;
+}
+.contacts{
+    display: flex;
+    align-items: center;
+    padding: 30px;
+    gap: 20px;
+    background-color: rgb(43, 42, 42);
+    border-radius: 10px;
+    border: 2px solid rgb(95, 94, 94);
+    transition: 0.3s;
+    cursor: pointer;
+}
+.contacts p{
+     color: rgb(3, 179, 249);
+}
+.contacts:hover{
+     border-color: rgb(22, 128, 208);
+     box-shadow: 0px 20px 60px rgb(22, 128, 208);
+}
+.contacts img{
+     width: 50px;
+     padding: 5px;
+     background-color: rgba(8, 197, 255, 0.185);
+     border-radius: 10px;
+}
+    
+/*segundo banner de la pagina*/
+.mejorar{
+     background: linear-gradient(120deg,black,rgb(39, 39, 39));
+     color: white;
+     padding: 150px;
+     margin-top: 50px;
+     text-align: center;
+}
+.mejorar h1, .mejorar p{
+     margin-bottom: 25px;
+}
+.mejorar h1{
+     font-size: 38px;
+}
+.mejorar p{
+     font-size: 20px;
+}
+.mejorar input{
+     padding: 14px;
+     border-radius: 7px;
+     width: 200px;
+     border: 2px solid rgb(255, 255, 255);
+     color: white;
+     background-color: black;
+     cursor: pointer;
+     transition: 0.3s;
+
+}
+.mejorar input:hover{
+     transform: translateY(-6px);
+     background-color: white;
+     color: black;
+}
+/*Redes sociales*/
+.prefinal{    
+     display: flex;
+     margin-top: 50px;
+     background-color: black;
+     color: white;
+     
+}
+.container{
+     width: 90%;
+     display: flex;  
+     gap: 80px;  
+     justify-content: center;
+     margin-left: 75px;
+     border-bottom: 2px solid rgb(200, 192, 192);    
+     
+}
+.logo2{
+     display: flex;
+     align-items: center;
+     
+}
+.logo2 img{
+     width: 150px;
+     height: 70px;
+}
+.logo2 h3{
+     margin-top: 20px;
+}
+.AeroNet p{
+     margin-top: 20px;
+}
+.AeroNet{
+     display: flex;
+     flex-direction: column;
+     margin: 10px 10px 50px 50px;
+     padding: 20px;
+     margin-right: 10px;
+     
+}
+.redes, .contacto{
+     display: flex;
+     flex-direction: column;
+     padding: 15px;
+     margin-bottom: 50px;
+}
+.reds-contact{
+     display: flex;
+     gap: 20px;
+}
+.redes, ul li {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     cursor: pointer;
+     list-style: none;
+     margin-top: 10px;
+}
+.contacto{
+     margin-top: 10px;
+}
+/*Pie de la pagina*/
+
+footer{
+     background-color: black;
+     padding: 15px;
+     color: white;
+     text-align: center;
+}
+.redes img{
+     width: 20px;
+}
+.redes h3{
+     margin-left: 20px;
+}
+@media (max-width:768px){
+   .banner{
+     padding: 120px;
+     display: flex;
+     justify-content: center;
+   }
+   .banner p{
+     width: 300px;
+   }
+   .banner h2{
+     margin-top: 20px;
+     font-size: 35px;
+   }
+   .container1{
+     flex-direction: column;
+   }
+   form{
+     margin: 20px;
+   }
+   .container1 input{
+    width: auto;
+   }
+   .container{
+     flex-direction: column;
+     font-size: 14px;
+     margin: auto;
+   }
+   .mejorar{
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+   }
+   .mejorar h1{
+     font-size: 30px;
+   }
+   .texto-seg{
+    
+     width: 400px;
+   }
+   .AeroNet{
+     display: none;
+   }
+   .aero{
+     font-size: 13px;
+   }
+
+   
+}

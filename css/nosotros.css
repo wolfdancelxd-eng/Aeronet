@@ -1,0 +1,510 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+}
+body{
+     font-family: "Montserrat", sans-serif;
+     background-color: black;
+     color: white;
+
+}
+/*Menu de la pagina*/
+nav {
+     justify-content: space-between;   
+     background-color: rgb(0, 0, 0);
+     color: white;
+     display: flex;
+     position: fixed;
+     z-index: 9999;
+     width: 100%;
+     align-items: center;
+     border-bottom: 2px solid white;
+}
+.logo{
+     width: 100px;
+     height: 50px;
+}
+nav div{
+     display: flex;
+     align-items: center;
+}
+nav div h2{
+     margin-top: 15px;
+}
+ nav ul{
+     margin-right: 20px;
+     display: flex;
+     list-style: none; 
+}
+ nav li a{ 
+     padding: 30px;
+     cursor: pointer;
+     transition: 0.3s;
+     text-decoration: none;
+     color: white;
+}
+nav li a:hover {
+     color: black;
+     background-color: rgb(247, 247, 247);
+}
+
+/*BOTON DE MENU*/
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  width: 28px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+/* Animación hamburguesa a X */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+/* Responsive - MENÚ DESPLEGABLE HACIA ABAJO */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+  
+
+  .menu {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #1a1a1a;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .menu.active {
+    max-height: 500px;
+    padding: 20px;
+  }
+
+  .menu li {
+    width: 100%;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .menu.active li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .menu.active li:nth-child(1) {
+    transition-delay: 0.1s;
+  }
+  .menu.active li:nth-child(2) {
+    transition-delay: 0.15s;
+  }
+  .menu.active li:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .menu.active li:nth-child(4) {
+    transition-delay: 0.25s;
+  }
+  .menu.active li:nth-child(5) {
+    transition-delay: 0.3s;
+  }
+
+  .menu li a {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .menu li a:hover {
+    background: rgba(0, 191, 255, 0.15);
+  }
+
+  .menu li a.active {
+    background: linear-gradient(135deg, #00bfff, #0080ff);
+    color: white;
+  }
+  /* Overlay oscuro */
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+}
+
+
+/*Banner de la pagina*/
+.banner{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 150px;
+    
+    background: linear-gradient(140deg,black,rgb(55, 52, 52));
+    color: white;
+}
+.banner h1{
+    margin-bottom: 20px;
+    font-size: 40px;
+    font-weight: 600;
+}
+.ventajas{
+   display: grid;
+   grid-template-columns: repeat(4,1fr); 
+  
+}
+/*Ventajas*/
+.cuadros{
+    margin: 20px;
+    text-align: center;
+    padding: 10px;
+    background-color: rgb(37, 36, 36);
+    border: 2px solid rgb(65, 65, 66);
+    border-radius: 10px;
+    color: rgb(12, 142, 223);
+    transition: 0.3s;
+    
+}
+
+.cuadros:hover{
+    box-shadow: 0 20px 40px rgba(0, 191, 255, 0.3);
+    transform: translateY(-10px)
+}
+.texto{
+    color: rgb(205, 202, 202);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.cuadros h1{
+    font-weight: 600;
+}
+.personas{
+    color: rgb(10, 184, 242);
+    padding: 5px;
+    border-radius: 50px;
+    background-color: rgba(21, 133, 158, 0.216);
+}
+/*Mision de la pagina*/
+.mision{
+    margin-top: 100px;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    color: #4b96dd;
+    margin-bottom: 50px;
+    
+}
+.mision h1{
+    font-weight: 600;
+    font-size: 25px;
+}
+.mision p{
+    font-size: 15px;
+}
+.mision img{
+    width: 610px;
+    border-radius: 10px;
+    
+}
+.imagen img{
+box-shadow: 0px 2px 5px 3px rgb(190, 187, 187);
+
+}
+.mis h1{
+    font-weight: 600;
+}
+.mis ul li{
+    list-style: none;
+}
+.mis img{
+    width: 50px;
+}
+.icons{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.equipo{
+    margin-top: 20px;
+    padding: 23px;
+    border-radius: 10px;
+    background-color: rgb(29, 28, 28);
+    border: 2px solid rgb(47, 47, 47);
+
+}
+
+/*Lo que distingue a la pagina */
+.title{
+    text-align: center;
+    margin: 70px;
+}
+.distingue{
+    display: grid;
+    width: 100%;
+    grid-template-columns: 300px 300px 300px;
+    gap: 50px;
+    justify-content: center;
+}
+.diferencias{
+    text-align: center;
+    padding: 12px;
+    background: rgb(61, 60, 60);
+    border-radius: 10px;
+    border: 2px solid rgb(95, 94, 94);
+    margin-bottom: 50px;
+    cursor: pointer;
+}
+.diferencias h3{
+    color: #4b96dd;
+}
+.primera, .segunda, .tercera{
+    transition: 0.3s;
+}
+.primera:hover, .segunda:hover, .tercera:hover{
+    transform: translateY(-20px);
+    box-shadow: 0 10px 30px rgba(6, 108, 176, 0.889),
+    0 5px 15px rgba(6, 130, 213, 0.665);
+}
+.diferencias img{
+    width: 50px;
+}
+.segbanner{
+    color: white;
+    background: linear-gradient(120deg,black,rgb(39, 39, 39));
+    padding: 100px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+.segbanner input{
+    padding: 15px;
+    background-color: black;
+    color: white;
+    font-size: 15px;
+    border: 2px solid white;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 3px;
+}
+.segbanner input:hover{
+    transform: translateY(-6px);
+    background-color: white;
+    color: black;
+}
+/*Pre final de la pagina*/
+.prefinal{    
+     display: flex;
+     margin-top: 50px;
+     
+     background-color: black;
+     color: white;
+     
+}
+.container{
+     width: 90%;
+     display: flex;
+     justify-content: center;
+     gap: 80px;  
+     margin-left: 75px;
+     border-bottom: 2px solid rgb(200, 192, 192);    
+     
+}
+.logo2{
+     display: flex;
+     align-items: center;
+     
+}
+.logo2 img{
+     width: 150px;
+     height: 70px;
+}
+.logo2 h3{
+     margin-top: 20px;
+}
+.AeroNet p{
+     margin-top: 20px;
+}
+.AeroNet{
+     display: flex;
+     flex-direction: column;
+     margin: 10px 10px 50px 50px;
+     padding: 20px;
+     margin-right: 10px;
+     
+}
+.redes, .contacto{
+     display: flex;
+     flex-direction: column;
+     padding: 15px;
+     margin-bottom: 50px;
+}
+.redes, ul li {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     cursor: pointer;
+     list-style: none;
+     margin-top: 10px;
+}
+.reds-contact{
+    display: flex;
+    gap: 20px;
+}
+.contacto{
+     margin-top: 10px;
+}
+/*Pie de la pagina*/
+
+footer{
+     background-color: black;
+     padding: 15px;
+     color: white;
+     text-align: center;
+}
+.redes img{
+     width: 20px;
+}
+.redes h3{
+     margin-left: 20px;
+}
+@media (max-width: 1024px){
+    .ventajas{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .distingue{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* CELULARES */
+@media (max-width: 768px){
+    .aero{
+        margin: 10px;
+    }
+
+    /* Banner */
+    .banner h1{
+        font-size: 35px;
+    }
+    .banner{
+        padding: 120px;
+    }
+    .titulo-pagina{
+     text-align: center;
+     margin-top: 20px;
+    width: 300px;
+    }
+
+    /* Ventajas */
+    .ventajas{
+        grid-template-columns: 1fr;
+        gap: 0px;
+    }
+    .cuadros{
+        margin: 40px;
+
+    }
+    .equipo{
+        margin: 20px;
+    }
+
+    /* Misión */
+    .mision{
+        flex-direction: column;
+        
+    }
+
+    /* Diferencias */
+    .distingue{
+        grid-template-columns: 1fr;
+        gap: 10px;
+        
+    }
+    .diferencias{
+       margin: 30px;
+    }
+    .mision li{
+        margin-left: 20px;
+    }
+    .imagen img{
+        width: 450px;
+        margin-left: 15px;
+       
+    }
+    
+    .container{
+        flex-direction: column;
+        gap: 40px;
+    }
+    .segbanner{
+        font-size: 15px;
+    }
+    .segbanner input{
+        padding: 12px;
+    }
+    .segbanner h1{
+        font-size: 30px;
+    }
+   
+    .AeroNet{
+        display: none;
+    }
+    
+    .container{
+        font-size: 15px;
+        margin: auto;
+    }
+    .aero{
+        font-size: 13px;
+    }
+    footer{
+        font-size: 15px;
+    }
+
+}
+
+/* CELULARES PEQUEÑOS */
+@media (max-width: 480px){
+    .banner h1{
+        font-size: 1.6rem;
+    }
+
+}

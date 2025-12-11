@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contactanos</title>
+    <link rel="stylesheet" href="css/contacto.css" />
+  </head>
+  <body>
+    <!--Menu de la pagina-->
+    <header>
+      <nav>
+        <div class="aero">
+            <img class="logo" src="img/logo.png" alt="">
+            <h2>AeroNet</h2>
+        </div>
+        
+        <ul class="menu" id="menu">
+          <li> <a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="planes.html">Planes</a></li>
+          <li><a href="calculadora.html">Calculadora</a></li>
+          <li><a href="https://chatbot-wnal.onrender.com">Contacto</a></li>
+        </ul>
+           <!-- Botón Hamburguesa -->
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+      </nav>
+    </header>
+       <!-- Overlay para cerrar menú -->
+    <div class="overlay" id="overlay"></div>
+    <main>
+      <section>
+        <!--Banner de la pagina-->
+        <article class="banner">
+          <div class="titulo-banner">
+<h2>Contáctanos</h2>
+          <br>
+          <p>Estamos aquí para ayudarte. Envianos un mensaje </p>
+          </div>
+          
+        </article>
+         <article class="container1">
+          <form   action="https://formspree.io/f/xrbnaovq" method="POST"  class="form">
+            <h2>Envianos un mensaje</h2>
+            <br>
+            <label for="">Nombre completo</label>
+            <input type="text" name="nombre" placeholder="Angel Requena" required>
+            <label for="">Correo electrónico</label>
+            <input type="email" name="email" placeholder="requenaangel61@gmail.com" name="" id=""required>
+            <label for="">Celular</label>
+            <input type="number" name="telefono" id="" placeholder="+51 973 550 595" required>
+            <label for="">Mensaje</label>
+          <textarea name="message" id="" cols="40" rows="10" placeholder="Cuentanos como podemos ayudarte..." required></textarea>
+
+          <button type="submit" >Enviar mensaje</button>
+          </form>
+          <div class="inform">
+             <h2>información de contacto</h2>
+         
+            <div class="contacts">
+              <img src="img/mensajes.png" alt="">
+              <div>
+               <h2>WhatsApp</h2>
+              <p>+51 973 550 595</p>
+
+              </div>
+              
+            </div>
+            <div class="contacts">
+              <img src="img/telefono.png" alt="">
+              <div >
+                <h2>Teléfono</h2>
+              <p>(01) 555-0123</p>
+              </div>
+              
+
+            </div>
+            <div class="contacts">
+              <img src="img/gmail.png" alt="">
+              <div >
+                 <h2>Correo Electrónico</h2>
+              <p>info@AeroNetr.pe</p>
+
+              </div>
+             
+
+            </div>
+            <div class="contacts">
+              <img src="img/ubicacion.png" alt="">
+              <div >
+                 <h2>Dirección</h2>
+              <p>Av. IESTP Chancay</p>
+
+              </div>
+             
+           
+
+            </div>
+          </div>
+
+        </article>
+      
+        <!--Listo para mejorar tu conexion-->
+        <article class="mejorar">
+          <div class="texto-seg">
+         <h1>¿Prefieres hablar con nosotros?</h1>
+          <p>Llámanos o escribenos por WhatsAppy te atenderemos de inmediato</p>
+          </div>
+          
+          <input type="button" value="WhatsApp" />
+        </article>
+
+       
+        <!--Redes sociales y contactos-->
+        <article class="prefinal">
+          <div class="container">
+            <div class="AeroNet">
+            <div class="logo2"> 
+           <img src="img/logo.png" alt="">
+            <h3>AeroNet</h3>      
+            </div> 
+             <p>Internet de alta velocidad para tu hogar y negocio</p>
+            </div>   
+            <div class="reds-contact">
+ <div class="redes">
+            <h3>Redes sociales</h3>
+            <ul>
+              <li> <img src="img/tiktok-outline-svgrepo-com.png" alt="">Tik tok</li>
+              <li> <img src="img/instagram-svgrepo-com.png" alt="">Instagram</li>
+              <li> <img src="img/youtube-svgrepo-com.png" alt="">Youtube</li>
+              <li><img src="img/twitter-outline-svgrepo-com.png" alt="">Twitter</li>
+              <li><img src="img/whatsapp-logo-thin-svgrepo-com.png" alt="">WhatsApp</li>
+            </ul>
+          </div>
+          <div class="contacto">
+            <h3>Contacto</h3>
+            <ul>
+            <li>WhatsApp: +51 973 550 595</li>
+            <li>Email: requenaangel61@gmail.com</li>
+            <li>Chancay, Perú</li>
+            </ul>
+          
+          </div>
+            </div>
+         
+          </div>
+         
+        </article>
+      </section>
+    </main>
+    <!--Pie de página-->
+    <footer>© 2025 AeroNet, Todos los derechos reservados.</footer>
+    <script src="js/contactos.js"></script>
+  </body>
+</html>
